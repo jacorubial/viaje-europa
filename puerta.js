@@ -5,6 +5,7 @@ const app=matchMedia('(display-mode: standalone)').matches||navigator.standalone
 $('ins').textContent=app?'':ios?'Primero instalala: en Safari, tocá Compartir y “Agregar a inicio”. Después abrila desde el ícono y poné la contraseña ahí.':'Conviene instalarla primero: en el menú del navegador, “Instalar app” o “Agregar a la pantalla principal”.';
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__bip=e;$('inst').hidden=false});
 $('inst').onclick=async()=>{const e=window.__bip;window.__bip=null;$('inst').hidden=true;await e.prompt()};
+window.__sw0=navigator.serviceWorker?.controller||null;
 navigator.serviceWorker?.register('sw.js').catch(()=>{});
 const db=f=>new Promise((ok,no)=>{const o=indexedDB.open('viaje-puerta',1);o.onupgradeneeded=()=>o.result.createObjectStore('k');o.onerror=()=>no(o.error);o.onsuccess=()=>{const t=o.result.transaction('k','readwrite'),q=f(t.objectStore('k'));t.oncomplete=()=>{o.result.close();ok(q.result)};t.onerror=()=>no(t.error)}});
 let buf;
